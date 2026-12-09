@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japanese With Imalsha — Digital Academy 1.0 Prototype Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+Sinhala:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCFAF7;
+      --surface: #FFFFFF;
+      --surface-muted: #F5EFEA;
+      --text: #192438;
+      --text-muted: #546178;
+      --border: #E5DCD3;
+      --primary: #B52B47;
+      --gold: #B49A68;
+      --purple: #7135A0;
+    }
+    body.dark {
+      --bg: #0F172A;
+      --surface: #192438;
+      --surface-muted: #23304A;
+      --text: #FCFAF7;
+      --text-muted: #CBD5E1;
+      --border: #2E3D59;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Manrope', 'Noto Sans Sinhala', 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.25s, color 0.25s;
+    }
+    header {
+      background: linear-gradient(135deg, #192438 0%, #2B1D38 65%, #4A192C 100%);
+      color: #FCFAF7;
+      padding: 2.75rem 1.5rem 2.25rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .seal {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--primary); color: #FCFAF7;
+      display: grid; place-items: center; font-weight: 800; font-size: 1.15rem;
+      border: 1.5px solid var(--gold);
+    }
+    .badge {
+      display: inline-block; padding: 0.25rem 0.7rem; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+      background: rgba(180, 154, 104, 0.2); color: #F5E4E8; border: 1px solid rgba(180, 154, 104, 0.5);
+    }
+    h1 { font-size: clamp(1.75rem, 3.5vw, 2.6rem); font-weight: 800; line-height: 1.2; }
+    .subtitle { margin-top: 0.65rem; max-width: 780px; color: #E2E8F0; font-size: 0.98rem; }
+    .theme-btn {
+      background: rgba(255,255,255,0.12); color: #FCFAF7; border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.5rem 0.95rem; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.85rem;
+    }
+    .theme-btn:hover { background: rgba(255,255,255,0.22); }
+    main { padding: 2rem 1.5rem 4rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+    .filter-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: #FCFAF7; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.35rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 6px 20px rgba(25,36,56,0.06);
+      display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(25,36,56,0.12); }
+    .thumb-wrap { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-muted); cursor: zoom-in; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .phase-tag {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(25,36,56,0.88); color: #FCFAF7;
+      padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+    }
+    .card-body { padding: 1rem 1.1rem 1.15rem; flex: 1; }
+    .card-title { font-size: 1rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .card-desc { font-size: 0.84rem; color: var(--text-muted); }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(10, 15, 28, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 1.5rem; z-index: 1000;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 95vw; max-height: 92vh; text-align: center; }
+    .lightbox img { max-width: 100%; max-height: 82vh; border-radius: 10px; border: 2px solid var(--gold); }
+    .lightbox-caption { color: #FCFAF7; margin-top: 0.75rem; font-weight: 700; font-size: 0.95rem; }
+    .close-btn {
+      position: fixed; top: 18px; right: 24px; background: var(--primary); color: #fff;
+      border: none; border-radius: 8px; padding: 0.5rem 0.9rem; font-weight: 800; cursor: pointer;
+    }
+    footer {
+      text-align: center; padding: 1.75rem 1rem; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="seal">和</div>
+          <div>
+            <div style="font-weight:800;font-size:1.05rem;">Japanese With Imalsha</div>
+            <div style="font-size:0.78rem;color:#CBD5E1;">Digital Academy 1.0 · Visual Prototype Showcase</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+          <span class="badge">Phases 00–09 Complete · 54/54 Automated Tests Passed</span>
+          <button class="theme-btn" id="themeToggle" type="button">🌙 Toggle Dark Mode</button>
+        </div>
+      </div>
+      <h1>Japanese With Imalsha — Digital Academy 1.0</h1>
+      <p class="subtitle">
+        Complete visual showcase of the built Laravel + React + TypeScript academy platform: Cinematic Public Website, Student CRM, Marketing Studio, Finance &amp; Payment Verification, Japanese LMS, Smart Whiteboard, JLPT/JFT Exam Platform, and Social/WhatsApp Integration Hub. Click any screen to zoom full size.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="gallery"></div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen preview">
+    <button class="close-btn" id="closeLightbox" type="button">✕ Close</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <footer>
+    Japanese With Imalsha — Digital Academy 1.0 · Development Prototype Showcase (Actual browser screenshots captured via Playwright)
+  </footer>
+
+  <script>
+    const items = [
+      { cat: 'Website', phase: 'Phase 02C', title: 'Cinematic Homepage — Japanese Sunrise Theme', desc: 'Original teacher portrait, animated rising sun, Mount Fuji layers, Sakura petals, and trilingual hero.', img: 'showcase-assets/01-homepage-sunrise.png' },
+      { cat: 'Website', phase: 'Phase 02C', title: 'Cinematic Homepage — Japanese Midnight Theme', desc: 'Midnight Navy dark mode with moonlight, stars, and WCAG 2.2 AA accessible contrast.', img: 'showcase-assets/02-homepage-midnight.png' },
+      { cat: 'Website', phase: 'Phase 02C', title: 'Interactive Kana Stroke-Order Practice', desc: 'Verified Hiragana & Katakana stroke playback with handwriting canvas and quiz mode.', img: 'showcase-assets/03-kana-stroke-order.png' },
+      { cat: 'CRM', phase: 'Phase 03', title: 'Student Acquisition CRM — Kanban Pipeline', desc: 'NEW → CONTACTED → INTERESTED → TRIAL_BOOKED → PAYMENT_PENDING → CONVERTED workflow.', img: 'showcase-assets/04-crm-kanban.png' },
+      { cat: 'CRM', phase: 'Phase 03', title: 'CRM Acquisition & Conversion Analytics', desc: 'Real database-driven inquiry volume, source attribution, response times, and CSV export.', img: 'showcase-assets/05-crm-analytics.png' },
+      { cat: 'Marketing', phase: 'Phase 04', title: 'Marketing Command Center', desc: 'Content pipeline KPIs, social channel performance, and advertising budget governance.', img: 'showcase-assets/06-marketing-command.png' },
+      { cat: 'Marketing', phase: 'Phase 04', title: 'Trilingual Content Studio', desc: 'Sinhala, English & Japanese caption preparation, platform previews, and approval workflow.', img: 'showcase-assets/07-content-studio.png' },
+      { cat: 'Finance', phase: 'Phase 05', title: 'Owner & Accountant Financial Dashboard', desc: 'Billed fees, verified collections, outstanding balances, and course/batch revenue.', img: 'showcase-assets/08-finance-dashboard.png' },
+      { cat: 'Finance', phase: 'Phase 05', title: 'Bank Transfer Slip Verification Workspace', desc: 'Private slip review, duplicate hash warnings, partial allocation, and digital PDF receipts.', img: 'showcase-assets/09-payment-verification.png' },
+      { cat: 'LMS', phase: 'Phase 06', title: 'Student Learning Dashboard', desc: 'Continue Learning, course progress, daily goals, XP streaks, achievements, and announcements.', img: 'showcase-assets/10-lms-student-dashboard.png' },
+      { cat: 'LMS', phase: 'Phase 06', title: 'Smart Flashcards & SM-2 Spaced Repetition', desc: 'Japanese-to-Sinhala & reading practice with deterministic SM-2 scheduling.', img: 'showcase-assets/11-lms-flashcards.png' },
+      { cat: 'Whiteboard', phase: 'Phase 07', title: 'Japanese Smart Whiteboard & Kana Toolkit', desc: 'Vector SVG canvas, 92+ Kana library, stroke demo, Genkouyoushi grids, and multi-page autosave.', img: 'showcase-assets/12-whiteboard-kana.png' },
+      { cat: 'Whiteboard', phase: 'Phase 07', title: 'Whiteboard Fullscreen Presentation Mode', desc: 'Distraction-free teaching canvas with laser pointer and PNG/multi-page PDF export.', img: 'showcase-assets/13-whiteboard-presentation.png' },
+      { cat: 'Exams', phase: 'Phase 08', title: 'JLPT N5/N4 & JFT-Basic Examination Center', desc: 'Server-timed mock exams, zero answer-key leakage, weakness radar, and PDF score reports.', img: 'showcase-assets/14-exam-center.png' },
+      { cat: 'Exams', phase: 'Phase 08', title: 'Teacher Question Bank & Quality Audit', desc: 'Lifecycle review, shared reading/listening stimuli, and safe CSV import/export.', img: 'showcase-assets/15-exam-question-bank.png' },
+      { cat: 'Integrations', phase: 'Phase 09', title: 'Social & WhatsApp Integration Hub', desc: 'OAuth/PKCE wizard, capability matrix, Sri Lanka WhatsApp rate card, and Emergency Stop.', img: 'showcase-assets/16-integration-hub.png' },
+      { cat: 'Integrations', phase: 'Phase 09', title: 'Unified Communication Inbox & Assistant', desc: '3-panel WhatsApp/Messenger/IG inbox, private staff notes, CRM linking, and opt-out engine.', img: 'showcase-assets/17-unified-inbox.png' },
+      { cat: 'Integrations', phase: 'Phase 09', title: 'Automation Workflow Builder', desc: 'Allowlisted event triggers, disabled-by-default approval gates, loop guard, and dry-run tests.', img: 'showcase-assets/18-automation-builder.png' },
+    ];
+
+    const categories = ['All', ...new Set(items.map(i => i.cat))];
+    let activeCat = 'All';
+
+    const filtersEl = document.getElementById('filters');
+    const galleryEl = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function renderFilters() {
+      filtersEl.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (cat === activeCat ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => { activeCat = cat; renderFilters(); renderGallery(); };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderGallery() {
+      const filtered = activeCat === 'All' ? items : items.filter(i => i.cat === activeCat);
+      galleryEl.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="thumb-wrap" onclick="openLightbox('${item.img}', '${item.phase} — ${item.title.replace(/'/g, "\\'")}')">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+            <span class="phase-tag">${item.phase}</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-desc">${item.desc}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.openLightbox = (src, caption) => {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('open');
+    };
+
+    document.getElementById('closeLightbox').onclick = () => lightbox.classList.remove('open');
+    lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+    document.getElementById('themeToggle').onclick = () => document.body.classList.toggle('dark');
+
+    renderFilters();
+    renderGallery();
+  </script>
+</body>
+</html>
